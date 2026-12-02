@@ -42,3 +42,23 @@ Versandkosten(3.00, 0.25)
 # (a=5cm, b=8cm, c=3cm) 
 
 # Der Nutzer soll alle drei Seiten eingeben können. Anschließend soll nach der Überprüfung die passende Ausgabe erfolgen. 
+
+dreieckSeiten = [] # erstelle leere Liste
+for i in range (0,3): # packe die Länge jeder Seite in der Liste ein
+    if i==0: 
+        dreieckSeiten.append( float  ( input ("Geben Sie die Länge einer der Seiten des Dreicks")))  
+    else:
+        dreieckSeiten.append ( float ( input ("Geben Sie die Länge einer anderen Seiten des Dreicks")))
+# Weise die Werte den Variablen zu, weil es so leichter zu verstehen ist
+a = dreieckSeiten[0]
+b = dreieckSeiten[1]
+c = dreieckSeiten[2]
+# Vergleiche die Länge der Seiten
+if a+b>c or a+c>b or b+c > a: # Überpüfen ob die 3 angegebenen Seiten ein Dreieck bilden können
+    print("Das ist kein Dreieck")
+elif a==b==c: 
+    print("Das Dreieck ist gleichseitig")
+elif a==b or a == c or b == c:
+    print ("Das Dreieck ist Gleichschenklig")
+else: 
+    print ("Das Dreieck ist beliebig")

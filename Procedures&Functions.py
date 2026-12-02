@@ -1,10 +1,11 @@
 # Programmieraufgaben 
 
- 
-
 # Procedure01: 
 
 # Schreiben Sie das Programm „Procedure1“. Das Programm soll den String „Hallo Welt!“ durch Aufruf einer Procedure „Ausgabe“ ausgeben. 
+from tokenize import Double
+
+
 def Procedure01():
     print("Hallo World")
  
@@ -83,57 +84,63 @@ print(Ergebnis)
 # Über 10.000 €: „Eigene Bank gegründet?“ 
 
 # Entwickeln Sie das Programm prozedural oder funktional. 
+# Procedure/Function04
+simulation = True  # solange True, läuft das Programm
+bankkontoStand = float( input ("Geben Sie an, wie viel Geld im Konsto stand sein soll "))  # float, damit auch Cent-Beträge gehen
+# nötige Methoden erstellen. Sie machen die Rechnungen und zeigen anschließend den Kontostand
+def GeldAbheben():
+   global bankkontoStand  # sonst legt Python eine lokale Variable an
+   betrag = float (input ("Wie viel Geld möchten Sie abheben"))
+   # erst prüfen ob genug drauf ist, sonst gleich raus
+   if betrag > bankkontoStand:
+      print ("Nicht genug Deckung!")
+      return
+   bankkontoStand -= betrag
+   print (f"Ihr neuer Bankkonto stand beträgt {bankkontoStand} ")
+   LustigeKommentare()
 
- 
+def GeldEinzahlen():
+   global bankkontoStand
+   betrag = float (input ("Wie viel Geld möchten Sie einzahlen"))
+   bankkontoStand += betrag  # war vorher -=, Einzahlen muss ja addieren
+   print (f"Ihr neuer Bankkonto stand beträgt {bankkontoStand} ")
+   LustigeKommentare()
 
- 
+def KontoStandAbfragen():
+    print(bankkontoStand)  # nur lesen, deshalb kein global nötig
+    LustigeKommentare()
 
-# Procedure/Function05 
+def LustigeKommentare():
+    # von unten nach oben prüfen, so fallen keine Grenzwerte (100, 1000) durch
+    if bankkontoStand < 100: print ("Sie tun mir leid!")
+    elif bankkontoStand < 1000: print ("Gehaltserhöhung nötig, oder?")
+    elif bankkontoStand <= 10000: print ("Bank überfallen?")
+    else: print ("Eigene Bank gegründet?")
 
-# Schreiben Sie eine Software „Temperatur“, mit der Sie beliebige Temperaturen der Skalen C°, K oder F° in eine andere frei wählbare Temperatur einer jeweils anderen Skala umrechnen können. Das Ergebnis der Umrechnung soll ausgegeben werden. Die Umrechnungsart soll über ein Menü auswählbar sein. Die Umrechnung der Werte soll beliebig oft erfolgen, so lange bis der Benutzer den Buchstaben ‚E‘ (eine Menüoption) eingibt. Zur Berechnung soll je nach Berechnungswunsch eine von sechs Proceduren oder Fuctions aufgerufen werden. Die Bezeichner der Procedures oder Functions sollen sein: 
+def SimulationAus():
+    global simulation
+    schalter = int (input ("\n \n(1) Weitere Aktionen \n(2) Programm schließen"))
+    if schalter == 2:
+        simulation =False  # beendet die while-Schleife unten
 
-# CnachF() 
+while simulation: # mit while schleife Programm offen halten
+    print("Wählen Sie bitte die Nummer der gewünschten Aktion")
+    option = int (input ("(1)Geld Abheben \n(2)Geld einzahlen \n(3) Kontostand abfragen \n(4) Beenden "))
+    # je nach Eingabe Methode aufrufen
+    if option ==1:
+        GeldAbheben()
+        SimulationAus()
 
-# CnachK() 
-
-# FnachC() 
-
-# FnachK() 
-
-# KnachC() 
-
-# KnachF() 
-
-# Die jeweilige Methode erhält bei ihrem Aufruf eine Variable vom Datentyp double und gibt nach Beendigung der Berechnung einen Wert vom Datentyp double zurück. Das Ergebnis soll in einer Variablen mit der Bezeichnung „Ergebnis“ gespeichert werden und am Ende durch den Aufruf der Methode writeln() ausgegeben werden. 
-
-# CnachF: F = ((C * 9) / 5) + 32 
-
-# CnachK: K = C + 273,15 
-
-# FnachC: C = ((F - 32) * 5) / 9 
-
-# FnachK: K = ((F - 32) * 5) / 9 + 273,15 
-
-# KnachC: C = K - 273,15 
-
-# KnachF: F = ((K - 273,15) * 9 / 5) + 32 
-
- 
-
-# Procedure/Function06 
-
-# Schreiben Sie ein Pascal-Programm, das das Quadrat (hoch 2) und den Kubikwert  
-# (hoch 3) einer gegebenen Zahl berechnet. Verwenden sie zwei Procedures oder Functions, um diese Berechnungen durchzuführen. 
-
- 
-
- 
-
-# Procedure/Function07 
-
-# Schreibe ein Pascal-Programm, das eine zufällige Liste von Ganzzahlen erstellt und sie in aufsteigender Reihenfolge sortiert. Verwende eine Prozedur oder Funktion, um die Sortierung durchzuführen. 
-
-# Tipp: Schauen sie sich die Bubble-Sort Methode an und versuchen dies in Ihrem Programm umzusetzen: 
+    elif option ==2:
+        GeldEinzahlen()  # Klammern waren vergessen, sonst wird nichts aufgerufen
+        SimulationAus()
+    elif option ==3:
+        KontoStandAbfragen()
+        SimulationAus()
+    elif option ==4:
+        simulation = False  # direkt beenden, ohne Nachfrage
+    else:
+        print("ungültige Angabe. Versuch es nochmal")
 
  
 
@@ -143,9 +150,9 @@ print(Ergebnis)
 
  
 
-# Procedure/Function08 
+# Procedure/Function05
 
-# Schreibe ein Pascal-Programm, das überprüft, ob eine gegebene Zeichenkette ein Palindrom ist. Verwende eine Procedure oder Function, um die Palindrom-Überprüfung durchzuführen 
+# Schreibe ein Programm, das überprüft, ob eine gegebene Zeichenkette ein Palindrom ist. Verwende eine Procedure oder Function, um die Palindrom-Überprüfung durchzuführen 
 
  
 
@@ -156,6 +163,8 @@ print(Ergebnis)
 # „Anna“ 
 
 # „Dreh mal am Herd“ 
+
+    
 
  
 

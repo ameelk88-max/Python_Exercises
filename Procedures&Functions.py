@@ -144,29 +144,8 @@ while simulation: # mit while schleife Programm offen halten
 
  
 
-# BubbleSort: 
 
-# „Der Bubble-Sort-Algorithmus vergleicht benachbarte Elemente in der Liste und tauscht sie, wenn sie in der falschen Reihenfolge sind. Dieser Prozess wird wiederholt, bis die gesamte Liste sortiert ist.“ 
 
- 
-
-# Procedure/Function05
-
-# Schreibe ein Programm, das überprüft, ob eine gegebene Zeichenkette ein Palindrom ist. Verwende eine Procedure oder Function, um die Palindrom-Überprüfung durchzuführen 
-
- 
-
-# Beispiel für ein Palindrom: 
-
-# „Otto“ 
-
-# „Anna“ 
-
-# „Dreh mal am Herd“ 
-
-    
-
- 
 
 # Procedure/Function09 
 

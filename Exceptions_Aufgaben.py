@@ -1,7 +1,6 @@
 # 1. Zahleneingabe absichern
 # Frage den Nutzer nach einer Zahl. Fange den ValueError ab, falls er Text eingibt, und frage so lange erneut, bis eine gültige Zahl kommt.
 
-from matplotlib.pylab import eigh
 
 
 while True:  # immer true. Wiederhole die Schleife immer

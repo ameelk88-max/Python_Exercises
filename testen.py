@@ -1,4 +1,11 @@
+print ("Gruppe: ", end ="") 
+print ("ss")
 
+
+# =====================================
+# WICHTIG: Dieser Code wurde mit Python 3.9 geschrieben.
+# Bei neueren Versionen kann der matplotlib-Import Probleme machen.
+# =====================================
 # Balkendiagramm erstellen
 import matplotlib.pyplot as plt
 
